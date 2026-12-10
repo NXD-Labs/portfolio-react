@@ -26,7 +26,8 @@ function loadTurnstile() {
     scriptLoad = new Promise<TurnstileApi>((resolve, reject) => {
       const script = document.createElement("script");
       script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
+      // Turnstile requires async and defer to be disabled when using ready().
+      script.async = false;
       const onError = () => {
         script.remove();
         reject(new Error("Turnstile could not load"));
@@ -34,8 +35,15 @@ function loadTurnstile() {
       script.onerror = onError;
       script.onload = () => {
         const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
-        if (api) api.ready(() => resolve(api));
-        else onError();
+        if (!api) {
+          onError();
+          return;
+        }
+        try {
+          api.ready(() => resolve(api));
+        } catch {
+          onError();
+        }
       };
       document.head.append(script);
     }).catch((error: unknown) => {
