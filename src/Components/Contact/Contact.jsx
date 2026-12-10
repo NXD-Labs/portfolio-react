@@ -16,7 +16,7 @@ export const Contact = () => {
             {t("contact.summary")}
           </p>
           <div className="contact-direct">
-            <a href="mailto:w.infanzon.98@gmail.com">w.infanzon.98@gmail.com <span aria-hidden="true">↗</span></a>
+            <a href="mailto:williams@nxdlabs.dev">williams@nxdlabs.dev <span aria-hidden="true">↗</span></a>
             <span>{t("contact.availability")}</span>
           </div>
         </div>

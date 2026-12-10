@@ -5,9 +5,17 @@
     background: var(--color-surface);
 }
 
-.contact-form-wrap form {
+.contact-form-wrap form,
+.contact-fields {
     display: grid;
     gap: 1.1rem;
+}
+
+.contact-fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
 
 .contact-submit {
